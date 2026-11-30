@@ -55,7 +55,8 @@ export function useScores(wrapper, options = {}) {
       const referenceItem = sequences.find((seq) => seq.docKey === referenceDoc.value.key)
       sequences = sequences.filter((seq) => seq !== referenceItem)
       referenceItem.$el.querySelectorAll(`[data-group]`).forEach((segment) => {
-        segment.style.setProperty('--color-segment', getColor(1))
+        updateGroupBackground(segment.dataset.group, getColor(0)) // default: no similarity
+        segment.style.setProperty('--color-segment', getColor(1)) // self: 100% similarity
         segment.dataset.score = 100
       })
     }
@@ -74,10 +75,34 @@ export function useScores(wrapper, options = {}) {
     }
   }
 
+  /**
+   * Set the same background on all segments in a group.
+   *
+   * @param {string} group - The group ID.
+   * @param {string} color - The color value.
+   */
+  const updateGroupBackground = (group, color) => {
+    wrapper.value.querySelectorAll(`[data-group="${group}"]`).forEach((segment) => {
+      segment.style.setProperty('--color-segment', color)
+    })
+  }
+
+  /**
+   * Remove segment specific background-colors and scores.
+   */
+  const resetScores = () => {
+    const segments = wrapper.value?.querySelectorAll('[data-id')
+    segments?.forEach((segment) => {
+      delete segment.dataset.score
+      segment.style.removeProperty('--color-segment')
+    })
+  }
+
   return {
     referenceDoc,
     scoreColors,
     getScores,
     updateScores,
+    resetScores,
   }
 }

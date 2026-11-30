@@ -12,7 +12,7 @@ const wrapper = ref(null)
 const { currentZoom } = useZoom(wrapper)
 const { alignedGroupId, alignSections, highlightSections, unhighlightSections } =
   useAlignment(wrapper)
-const { referenceDoc, updateScores } = useScores(wrapper)
+const { referenceDoc, resetScores, updateScores } = useScores(wrapper)
 const sequenceList = ref([])
 
 onMounted(() => {
@@ -41,6 +41,7 @@ watch(alignedGroupId, (newId) => {
 
 watch([referenceDoc, lastUpdated['documents'], () => sequenceList.value.length], async () => {
   if (sequenceList.value.length) {
+    resetScores()
     updateScores(sequenceList.value)
   }
 })
