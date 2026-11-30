@@ -14,7 +14,7 @@ const scoreColors = ref(['var(--color-score-0)', 'var(--color-score-100)'])
  * @returns {Object} An object containing score-related functions and reactive properties.
  */
 export function useScores(wrapper, options = {}) {
-  const { db } = useIndexedDBStore()
+  const { dbExec } = useIndexedDBStore()
 
   /**
    * Get current segment scores and group IDs for a document.
@@ -23,7 +23,7 @@ export function useScores(wrapper, options = {}) {
    * @returns {Promise<Map>} Resolves to a map of <segKey: {scores, id}>
    */
   const getScores = async (docKey) => {
-    const tx = db.transaction(['groups', 'scores'], 'readonly')
+    const tx = await dbExec(['groups', 'scores'], 'transaction', 'readonly')
     const scoreIndex = referenceDoc.value ? 'docKeys' : 'docKey'
     const scoreValue = referenceDoc.value ? [docKey, referenceDoc.value.key].sort(asc) : docKey
     const [scores, groups] = await Promise.all([
@@ -42,28 +42,34 @@ export function useScores(wrapper, options = {}) {
   /**
    * Set segment background-colors according to their current score.
    *
-   * @param {Number} docKey - Key of the document to update.
+   * @param {Array<TextSequence>} sequences - Array of TextSequence components.
    * @param {Array<string>} [colors] - A list of background colors (different to similar).
    * @returns {Promise<void>} Resolves when scores have been updated.
    */
-  const updateScores = async (docKey, colors = scoreColors.value) => {
-    const segScores = await getScores(docKey)
+  const updateScores = async (sequences, colors = scoreColors.value) => {
     const getColor =
       colors.length === 2
         ? (score) => `color-mix(in oklch, ${colors[1]} ${score * 100}%, ${colors[0]})` // continous scale
         : (score) => colors[Math.floor(score * (colors.length - 1))] // discrete scale (last value == 100%)
-    segScores.forEach(({ scores, groupId }) => {
-      const score = scores.reduce((a, b) => a + b, 0) / scores.length // average score
-      const element = wrapper.value?.querySelector(`[data-group="${groupId}"]`)
-      if (element) {
-        element.dataset.score = Math.floor(score * 100)
-        element.style.setProperty('--color-segment', getColor(score))
-      }
-    })
-    if (docKey === referenceDoc.value?.key) {
-      wrapper.value?.querySelectorAll(`[data-group]`).forEach((element) => {
-        element.dataset.score = 100
-        element.style.setProperty('--color-segment', getColor(1))
+    if (referenceDoc.value) {
+      const referenceItem = sequences.find((seq) => seq.docKey === referenceDoc.value.key)
+      sequences = sequences.filter((seq) => seq !== referenceItem)
+      referenceItem.$el.querySelectorAll(`[data-group]`).forEach((segment) => {
+        segment.style.setProperty('--color-segment', getColor(1))
+        segment.dataset.score = 100
+      })
+    }
+    for (const { docKey, $el } of sequences) {
+      const segScores = await getScores(docKey)
+      segScores.forEach(({ scores, groupId }) => {
+        if (scores.length) {
+          const score = scores.reduce((a, b) => a + b, 0) / scores.length // average score
+          const element = $el.querySelector(`[data-group="${groupId}"]`)
+          if (element) {
+            element.dataset.score = Math.floor(score * 100)
+            element.style.setProperty('--color-segment', getColor(score))
+          }
+        }
       })
     }
   }

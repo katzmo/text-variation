@@ -3,7 +3,7 @@ import { onMounted, ref, watch } from 'vue'
 
 const dbName = 'TextTool'
 const storeNames = ['documents', 'groups', 'scores', 'segments', 'tokens']
-const lastUpdated = Object.fromEntries(storeNames.map((key) => [key, ref([])]))
+const lastUpdated = Object.fromEntries(storeNames.map((key) => [key, ref(null)]))
 const reactiveStores = Object.fromEntries(['documents'].map((key) => [key, ref([])]))
 let db = null
 
@@ -116,7 +116,7 @@ export const useIndexedDBStore = () => {
   onMounted(async () => {
     // Initialize data
     Object.entries(reactiveStores).forEach(async ([storeName, store]) => {
-      store.value = await dbExec(storeName, 'getAll')
+      if (!store.value.length) store.value = await dbExec(storeName, 'getAll')
     })
   })
 

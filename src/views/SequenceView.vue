@@ -5,12 +5,15 @@ import TextSequence from '@/components/TextSequence.vue'
 import { useZoom } from '@/composables/zoom'
 import { useAlignment } from '@/composables/align'
 import { useIndexedDBStore } from '@/composables/db'
+import { useScores } from '@/composables/score'
 
-const { documents } = useIndexedDBStore()
+const { documents, lastUpdated } = useIndexedDBStore()
 const wrapper = ref(null)
 const { currentZoom } = useZoom(wrapper)
 const { alignedGroupId, alignSections, highlightSections, unhighlightSections } =
   useAlignment(wrapper)
+const { referenceDoc, updateScores } = useScores(wrapper)
+const sequenceList = ref([])
 
 onMounted(() => {
   // Add hover background
@@ -36,6 +39,12 @@ watch(alignedGroupId, (newId) => {
   alignSections(`[data-group="${newId}"]`, '.text-sequence', currentZoom.value)
 })
 
+watch([referenceDoc, lastUpdated['documents'], () => sequenceList.value.length], async () => {
+  if (sequenceList.value.length) {
+    updateScores(sequenceList.value)
+  }
+})
+
 watchDebounced(
   currentZoom,
   (newValue) => {
@@ -50,6 +59,7 @@ watchDebounced(
 <template>
   <div id="sequences" ref="wrapper">
     <TextSequence
+      ref="sequenceList"
       v-for="doc in documents"
       :key="doc.key + doc.content.length.toString()"
       :docKey="doc.key"

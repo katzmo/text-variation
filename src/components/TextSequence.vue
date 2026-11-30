@@ -1,8 +1,6 @@
 <script setup>
 import { ref, watch } from 'vue'
 import { useCETEI } from '@/composables/cetei'
-import { useScores } from '@/composables/score'
-import { useIndexedDBStore } from '@/composables/db'
 
 const props = defineProps({
   docKey: Number,
@@ -12,13 +10,11 @@ const props = defineProps({
 
 const display = ref()
 const { appendXmlString } = useCETEI()
-const { lastUpdated } = useIndexedDBStore()
-const { updateScores } = useScores(display)
 
 appendXmlString(display, props.xmlString)
 
-watch([display, lastUpdated['scores']], () => {
-  updateScores(props.docKey)
+defineExpose({
+  docKey: props.docKey,
 })
 </script>
 
