@@ -26,7 +26,8 @@ defineExpose({
 
 <style>
 .text-sequence {
-  min-width: 3rem;
+  flex: 1 1 0;
+  min-width: 0;
   margin-bottom: auto;
   transition: margin 0.3s ease;
 
@@ -37,7 +38,6 @@ defineExpose({
     font-size: clamp(33%, 100% * var(--zoom-level), 100%);
     color: oklch(from var(--color-text) l c h / var(--zoom-level));
     min-width: 22em;
-    max-width: 100em;
     margin-left: auto;
     margin-right: auto;
   }
@@ -57,7 +57,9 @@ defineExpose({
       var(--color-segment) calc(var(--bg-opacity) * 100%),
       var(--color-background-soft)
     );
-    transition: filter 400ms ease-in-out;
+    transition:
+      filter 400ms ease-in-out,
+      background-color 200ms ease-in;
     pointer-events: all;
   }
 

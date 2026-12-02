@@ -13,7 +13,7 @@ import { onKeyDown, useCssVar } from '@vueuse/core'
  * @returns {Object} An object containing zoom-related functions and reactive properties.
  */
 export function useZoom(wrapper, options = {}) {
-  const { minZoom = 0.1, maxZoom = 1.5, zoomStep = 1.05 } = options
+  const { minZoom = 0.05, maxZoom = 1.5, zoomStep = 1.05 } = options
   const currentZoom = useCssVar('--zoom-level', wrapper)
 
   /**
