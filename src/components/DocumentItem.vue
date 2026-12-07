@@ -20,18 +20,19 @@ const isSource = ref(false)
         <IconDocument aria-hidden />
       </button>
     </span>
+    <Modal v-model="isModalOpen">
+      <nav>
+        <button v-if="!isSource" @click="isSource = true">View source</button>
+        <button v-if="isSource" @click="isSource = false">View text</button>
+        <span role="button" v-if="isSource" @click="copyToClipboard"> copy source</span>
+      </nav>
+      <h2>{{ document.name }}</h2>
+      <DocumentTei v-if="!isSource" :xmlString="document.content" class="text" />
+      <div v-if="isSource" class="source">
+        <code>{{ document.content }}</code>
+      </div>
+    </Modal>
   </li>
-  <Modal v-model="isModalOpen">
-    <nav>
-      <button v-if="!isSource" @click="isSource = true">View source</button>
-      <button v-if="isSource" @click="isSource = false">View text</button>
-    </nav>
-    <h2>{{ document.name }}</h2>
-    <DocumentTei v-if="!isSource" :xmlString="document.content" class="text" />
-    <div v-if="isSource" class="source">
-      <code>{{ document.content }}</code>
-    </div>
-  </Modal>
 </template>
 
 <style scoped>
@@ -41,6 +42,10 @@ li {
   justify-content: space-between;
   border-bottom: 1px solid var(--color-border);
   padding: 0.5em 0;
+}
+
+li.reference {
+  border-color: var(--color-text);
 }
 
 li button {

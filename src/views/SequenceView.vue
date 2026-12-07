@@ -66,6 +66,7 @@ watchDebounced(
       :docKey="doc.key"
       :name="doc.id"
       :xmlString="doc.content"
+      :class="{ reference: referenceKey === doc.key }"
     ></TextSequence>
   </div>
 </template>

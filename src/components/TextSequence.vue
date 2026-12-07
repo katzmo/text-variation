@@ -20,7 +20,9 @@ defineExpose({
 
 <template>
   <div class="text-sequence" ref="display">
-    <div class="identifier">{{ name }}</div>
+    <div class="identifier">
+      <span>{{ name }}</span>
+    </div>
   </div>
 </template>
 
@@ -78,12 +80,25 @@ defineExpose({
 
   .identifier {
     background-color: var(--color-background);
-    font-size: max(60%, 100% * var(--zoom-level));
+    font-size: clamp(60%, 100% * var(--zoom-level), 100%);
+    font-weight: 600;
     text-align: center;
-    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
     position: sticky;
     z-index: 10;
     top: 0;
+
+    span {
+      display: inline-block;
+      background-color: var(--color-background-mute);
+      border-radius: 1em;
+      padding: 0.5em;
+    }
+  }
+
+  &.reference .identifier span {
+    background-color: var(--color-text);
+    color: var(--color-background);
   }
 
   tei-fw,
