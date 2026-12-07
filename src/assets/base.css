@@ -210,6 +210,8 @@ label {
   line-height: var(--line-height-compact);
 }
 label:not(li > label) {
+  font-size: 0.875em;
+  font-weight: bold;
   margin-bottom: 0.125em;
 }
 
@@ -217,6 +219,7 @@ input,
 textarea,
 select {
   border: 2px solid var(--color-border);
+  border-radius: var(--border-radius);
   padding: 0.25em 0.5em;
   width: 100%;
 
@@ -226,7 +229,14 @@ select {
   }
 }
 select {
-  height: 2em;
+  height: 2.25em;
+  cursor: pointer;
+  /* Custom arrow */
+  appearance: none;
+  background-image: url('data:image/svg+xml;utf8,<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9L12 15L18 9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 0.25em center;
+  background-size: 1em;
 }
 label input {
   width: 1.5em;
