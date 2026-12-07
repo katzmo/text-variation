@@ -2,7 +2,7 @@ import { ref } from 'vue'
 import { asc } from '@/utils/utils'
 import { useIndexedDBStore } from '@/composables/db'
 
-const referenceDoc = ref(null)
+const referenceKey = ref(null)
 const scoreColors = ref(['var(--color-score-0)', 'var(--color-score-100)'])
 
 /**
@@ -24,8 +24,8 @@ export function useScores(wrapper, options = {}) {
    */
   const getScores = async (docKey) => {
     const tx = await dbExec(['groups', 'scores'], 'transaction', 'readonly')
-    const scoreIndex = referenceDoc.value ? 'docKeys' : 'docKey'
-    const scoreValue = referenceDoc.value ? [docKey, referenceDoc.value.key].sort(asc) : docKey
+    const scoreIndex = referenceKey.value ? 'docKeys' : 'docKey'
+    const scoreValue = referenceKey.value ? [docKey, referenceKey.value].sort(asc) : docKey
     const [scores, groups] = await Promise.all([
       tx.objectStore('scores').index(scoreIndex).getAll(scoreValue),
       tx.objectStore('groups').index('docKey').getAll(docKey),
@@ -51,8 +51,8 @@ export function useScores(wrapper, options = {}) {
       colors.length === 2
         ? (score) => `color-mix(in oklch, ${colors[1]} ${score * 100}%, ${colors[0]})` // continous scale
         : (score) => colors[Math.floor(score * (colors.length - 1))] // discrete scale (last value == 100%)
-    if (referenceDoc.value) {
-      const referenceItem = sequences.find((seq) => seq.docKey === referenceDoc.value.key)
+    if (referenceKey.value) {
+      const referenceItem = sequences.find((seq) => seq.docKey === referenceKey.value)
       sequences = sequences.filter((seq) => seq !== referenceItem)
       referenceItem.$el.querySelectorAll(`[data-group]`).forEach((segment) => {
         updateGroupBackground(segment.dataset.group, getColor(0)) // default: no similarity
@@ -99,7 +99,7 @@ export function useScores(wrapper, options = {}) {
   }
 
   return {
-    referenceDoc,
+    referenceKey,
     scoreColors,
     getScores,
     updateScores,

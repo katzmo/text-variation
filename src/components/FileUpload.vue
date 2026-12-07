@@ -4,6 +4,7 @@ import { useFileDialog, useDropZone } from '@vueuse/core'
 import { useIndexedDBStore } from '@/composables/db'
 import { useAlignmentProcessor } from '@/composables/processAlignment'
 import { useDocumentProcessor } from '@/composables/processDocument'
+import { useScores } from '@/composables/score'
 import IconWaiting from './icons/IconWaiting.vue'
 
 const emit = defineEmits(['close-modal', 'documents-updated'])
@@ -14,6 +15,7 @@ const isProcessing = ref(false)
 const { documents, dbExec } = useIndexedDBStore()
 const { parseXML, segmentXML, applyGroups, saveSegments } = useDocumentProcessor()
 const { alignSegments } = useAlignmentProcessor()
+const { referenceKey } = useScores()
 
 // File dialog for browsing
 const {
@@ -94,6 +96,7 @@ const readFileAsText = (file) => {
  */
 const removeFile = async (key) => {
   await dbExec('documents', 'delete', key)
+  if (referenceKey.value === key) referenceKey.value = null
   emit('documents-updated', documents.value)
 }
 
@@ -105,6 +108,7 @@ const removeFile = async (key) => {
  */
 const clearFiles = async () => {
   await dbExec('documents', 'clear')
+  referenceKey.value = null
   emit('documents-updated', documents.value)
 }
 
