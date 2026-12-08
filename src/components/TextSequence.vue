@@ -29,7 +29,7 @@ defineExpose({
 <style>
 .text-sequence {
   flex: 1 1 0;
-  min-width: 0;
+  min-width: calc(22rem * var(--zoom-level) * clamp(0.33, var(--zoom-level), 1));
   margin-bottom: auto;
   transition: margin 0.3s ease;
 
@@ -39,7 +39,6 @@ defineExpose({
     zoom: var(--zoom-level);
     font-size: clamp(33%, 100% * var(--zoom-level), 100%);
     color: oklch(from var(--color-text) l c h / var(--zoom-level));
-    min-width: 22em;
     margin-left: auto;
     margin-right: auto;
   }

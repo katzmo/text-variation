@@ -77,9 +77,9 @@ watchDebounced(
   --bg-opacity: max(calc(0.8 - var(--zoom-level)), 0.2);
   display: flex;
   justify-content: flex-start;
-  column-gap: max(1%, 1rem);
-  padding-left: max(1%, 1rem);
-  padding-right: max(1%, 1rem);
+  column-gap: max(1rem * var(--zoom-level), var(--margin));
+  padding-left: max(1rem * var(--zoom-level), var(--margin));
+  padding-right: max(1rem * var(--zoom-level), var(--margin));
   padding-bottom: var(--margin);
   overflow: scroll;
   cursor: default;
