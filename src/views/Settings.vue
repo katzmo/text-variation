@@ -3,7 +3,7 @@ import { useIndexedDBStore } from '@/composables/db'
 import { useScores } from '@/composables/score'
 
 const { documents } = useIndexedDBStore()
-const { referenceKey, scoreType } = useScores()
+const { referenceKey, scoreColors, scoreType } = useScores()
 </script>
 
 <template>
@@ -39,5 +39,26 @@ const { referenceKey, scoreType } = useScores()
         </li>
       </ul>
     </div>
+    <div v-if="scoreType === 'similarity'">
+      <label>Similarity gradient</label>
+      <div
+        id="preview-gradient"
+        :style="{
+          background: `linear-gradient(90deg in oklch, ${scoreColors[0]}, ${scoreColors[1]})`,
+        }"
+      >
+        <small :style="{ color: `contrast-color(${scoreColors[0]})` }">0%</small>
+        <small :style="{ color: `contrast-color(${scoreColors[1]})` }">100%</small>
+      </div>
+    </div>
   </form>
 </template>
+
+<style scoped>
+#preview-gradient {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.25rem;
+  opacity: 0.6;
+}
+</style>
