@@ -32,6 +32,12 @@ const { referenceKey, scoreType } = useScores()
             <span v-else>average similarity</span>
           </label>
         </li>
+        <li v-if="referenceKey">
+          <label>
+            <input type="radio" value="position" v-model="scoreType" />
+            <span>reference position</span>
+          </label>
+        </li>
       </ul>
     </div>
   </form>

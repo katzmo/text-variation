@@ -3,7 +3,7 @@ import { asc } from '@/utils/utils'
 import { useIndexedDBStore } from '@/composables/db'
 
 const referenceKey = ref(null)
-const scoreType = ref(null) // possible values: "similarity"
+const scoreType = ref(null) // possible values: "similarity", "position"
 const scoreColors = ref(['var(--color-score-0)', 'var(--color-score-100)'])
 
 /**
@@ -77,6 +77,28 @@ export function useScores(wrapper, options = {}) {
   }
 
   /**
+   * Set segment background-color according to its position in the reference doc.
+   *
+   * @param {Array<TextSequence>} sequences - Array of TextSequence components.
+   */
+  const updatePosition = (sequences) => {
+    if (referenceKey.value) {
+      const referenceItem = sequences.find((seq) => seq.docKey === referenceKey.value)
+      const segments = referenceItem.$el.querySelectorAll('[data-id')
+      // Gradient from oklch(0.95 0.1 109) to oklch(0.15 0.1 265) crossing 360° 1-2x
+      const hueRange = segments.length < 30 ? 156 + 360 : 156 + 360 * 2
+      segments.forEach((segment, index) => {
+        const hue = (index / segments.length) * hueRange + 109
+        const lightness = (index / segments.length) * -0.8 + 0.95
+        const color = `oklch(${lightness} 0.1 ${hue})`
+        const group = segment.dataset.group
+        if (group) updateGroupBackground(group, color)
+        else segment.style.setProperty('--color-segment', color)
+      })
+    }
+  }
+
+  /**
    * Set the same background on all segments in a group.
    *
    * @param {string} group - The group ID.
@@ -105,6 +127,7 @@ export function useScores(wrapper, options = {}) {
   const updateSegments = (...args) => {
     resetScores()
     if (scoreType.value === 'similarity') updateScores(...args)
+    if (scoreType.value === 'position' && referenceKey.value) updatePosition(...args)
   }
 
   return {
@@ -113,6 +136,7 @@ export function useScores(wrapper, options = {}) {
     scoreColors,
     getScores,
     updateScores,
+    updatePosition,
     resetScores,
     updateSegments,
   }
