@@ -7,7 +7,6 @@ const { referenceKey, scoreType } = useScores()
 </script>
 
 <template>
-  <h2>Settings</h2>
   <form>
     <div>
       <label for="select-reference">Reference document</label>

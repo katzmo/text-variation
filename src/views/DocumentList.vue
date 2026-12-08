@@ -13,7 +13,6 @@ const isModalOpen = ref(false)
 </script>
 
 <template>
-  <h2>Documents</h2>
   <p><button @click="isModalOpen = true">Manage data</button></p>
   <Modal v-model="isModalOpen">
     <h2>Manage data</h2>
