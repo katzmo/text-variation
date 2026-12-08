@@ -82,6 +82,10 @@ defineExpose({
     font-size: clamp(60%, 100% * var(--zoom-level), 100%);
     font-weight: 600;
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
     padding-bottom: 0.5rem;
     position: sticky;
     z-index: 10;

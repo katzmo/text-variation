@@ -10,7 +10,7 @@ import { useScores } from '@/composables/score'
 const { documents, lastUpdated } = useIndexedDBStore()
 const wrapper = ref(null)
 const { currentZoom } = useZoom(wrapper)
-const { alignedGroupId, alignSections, highlightSections, unhighlightSections } =
+const { alignedGroupId, alignSections, alignHeaders, highlightSections, unhighlightSections } =
   useAlignment(wrapper)
 const { referenceKey, resetScores, updateScores } = useScores(wrapper)
 const sequenceList = ref([])
@@ -55,6 +55,8 @@ watchDebounced(
   },
   { debounce: 333 },
 )
+
+watchDebounced([currentZoom, () => sequenceList.value.length], alignHeaders, { debounce: 333 })
 </script>
 
 <template>

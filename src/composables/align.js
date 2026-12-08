@@ -47,6 +47,24 @@ export function useAlignment(wrapper, options = {}) {
   }
 
   /**
+   * Set the same height for all column headers.
+   *
+   * This ensures all columns start from the same position and aligning works.
+   */
+  const alignHeaders = () => {
+    const headers = wrapper.value.querySelectorAll('.identifier')
+    headers.forEach((el) => {
+      el.style.height = ''
+    })
+    const maxHeight = Math.max(
+      ...Array.from(headers).map((el) => el.getBoundingClientRect().height),
+    )
+    headers.forEach((el) => {
+      el.style.height = maxHeight + 'px'
+    })
+  }
+
+  /**
    * Add the highlighted class on all section elements matching the selector.
    *
    * @param {string} selector - A selector for section elements.
@@ -70,5 +88,11 @@ export function useAlignment(wrapper, options = {}) {
     })
   }
 
-  return { alignedGroupId, alignSections, highlightSections, unhighlightSections }
+  return {
+    alignedGroupId,
+    alignSections,
+    alignHeaders,
+    highlightSections,
+    unhighlightSections,
+  }
 }
