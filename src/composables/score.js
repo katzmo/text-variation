@@ -3,10 +3,11 @@ import { asc } from '@/utils/utils'
 import { useIndexedDBStore } from '@/composables/db'
 
 const referenceKey = ref(null)
+const scoreType = ref(null) // possible values: "similarity"
 const scoreColors = ref(['var(--color-score-0)', 'var(--color-score-100)'])
 
 /**
- * A composable assigning a score to grouped elements.
+ * A composable assigning a background to grouped elements.
  *
  * @param {Object} wrapper - A ref object of the DOM wrapper element.
  * @param {Object} [options] - Configuration options for score behavior.
@@ -98,11 +99,21 @@ export function useScores(wrapper, options = {}) {
     })
   }
 
+  /**
+   * Apply an update function that matches the current settings.
+   */
+  const updateSegments = (...args) => {
+    resetScores()
+    if (scoreType.value === 'similarity') updateScores(...args)
+  }
+
   return {
     referenceKey,
+    scoreType,
     scoreColors,
     getScores,
     updateScores,
     resetScores,
+    updateSegments,
   }
 }

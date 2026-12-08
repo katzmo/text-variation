@@ -3,7 +3,7 @@ import { useIndexedDBStore } from '@/composables/db'
 import { useScores } from '@/composables/score'
 
 const { documents } = useIndexedDBStore()
-const { referenceKey } = useScores()
+const { referenceKey, scoreType } = useScores()
 </script>
 
 <template>
@@ -15,6 +15,24 @@ const { referenceKey } = useScores()
         <option :value="null">no reference</option>
         <option v-for="doc in documents" :key="doc.key" :value="doc.key">{{ doc.id }}</option>
       </select>
+    </div>
+    <div>
+      <label>Segment background</label>
+      <ul class="no-list">
+        <li>
+          <label>
+            <input type="radio" :value="null" v-model="scoreType" />
+            <span>no colors</span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="radio" value="similarity" v-model="scoreType" />
+            <span v-if="referenceKey">reference similarity</span>
+            <span v-else>average similarity</span>
+          </label>
+        </li>
+      </ul>
     </div>
   </form>
 </template>
