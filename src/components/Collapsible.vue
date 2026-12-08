@@ -26,6 +26,10 @@ const toggle = () => {
 </template>
 
 <style scoped>
+.collapsible {
+  padding-left: 0.33rem;
+}
+
 .collapsible-header {
   cursor: pointer;
   display: flex;

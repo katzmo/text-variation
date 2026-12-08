@@ -89,7 +89,6 @@ watchDebounced([currentZoom, () => sequenceList.value.length], alignHeaders, { d
   padding-bottom: var(--margin);
   overflow: scroll;
   cursor: default;
-  max-height: 90vh;
 
   tei-header,
   tei-teiheader,

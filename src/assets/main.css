@@ -6,7 +6,12 @@
   padding: 2rem;
   font-weight: normal;
   display: grid;
-  grid-template-columns: 16rem 1fr;
+  grid-template-columns: 16rem calc(100vw - 18rem);
+
+  > * {
+    max-height: 90vh;
+    overflow: auto;
+  }
 }
 
 .no-list {
