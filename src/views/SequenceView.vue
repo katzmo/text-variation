@@ -70,6 +70,10 @@ watchDebounced([currentZoom, () => sequenceList.value.length], alignHeaders, { d
       :xmlString="doc.content"
       :class="{ reference: referenceKey === doc.key }"
     ></TextSequence>
+    <label class="zoom-ui">
+      <input type="range" v-model="currentZoom" min="0.01" max="1.5" step="0.01" />
+      <span>{{ Math.round(currentZoom * 100) }}&nbsp;%</span>
+    </label>
   </div>
 </template>
 
@@ -94,6 +98,16 @@ watchDebounced([currentZoom, () => sequenceList.value.length], alignHeaders, { d
   tei-front,
   tei-back {
     display: none;
+  }
+
+  .zoom-ui {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    width: 20rem;
+    margin: 0.5em var(--margin);
+    display: flex;
+    align-items: center;
   }
 }
 </style>

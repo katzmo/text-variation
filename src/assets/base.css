@@ -244,12 +244,18 @@ select {
   background-position: right 0.25em center;
   background-size: 1em;
 }
-label input {
+label input[type='radio'],
+label input[type='checkbox'] {
   width: 1em;
   height: 1em;
   margin-right: 0.5em;
   vertical-align: middle;
   accent-color: var(--color-text);
+}
+label input[type='range'] {
+  margin-right: var(--margin);
+  vertical-align: middle;
+  accent-color: var(--color-button);
 }
 
 button,
