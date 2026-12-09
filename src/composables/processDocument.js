@@ -1,5 +1,8 @@
+import { ref } from 'vue'
 import { tokenize } from '@/utils/utils'
 import { useIndexedDBStore } from '@/composables/db'
+
+const segmentSelector = ref('head, rubric, p, q, quote, lg, item, row')
 
 /**
  * A composable for extracting data from documents to the DB.
@@ -27,10 +30,9 @@ export function useDocumentProcessor() {
    *
    * @param {Document} xml - Parsed XML document.
    * @param {object} doc - The document object related to the XML.
-   * @param {string} [segmentSelector='head, p, lg, list'] - Selector for identifying segments.
    */
-  const segmentXML = (xml, doc, segmentSelector = 'head, p, lg, list') => {
-    const segments = xml.querySelector('body').querySelectorAll(segmentSelector)
+  const segmentXML = (xml, doc) => {
+    const segments = xml.querySelector('body').querySelectorAll(segmentSelector.value)
     if (!segments.length) {
       console.warn(`Found no segments "${segmentSelector}" in`, doc)
       return
@@ -125,6 +127,7 @@ export function useDocumentProcessor() {
   }
 
   return {
+    segmentSelector,
     parseXML,
     segmentXML,
     applyGroups,

@@ -13,7 +13,7 @@ const message = ref()
 const isProcessing = ref(false)
 
 const { documents, dbExec } = useIndexedDBStore()
-const { parseXML, segmentXML, applyGroups, saveSegments } = useDocumentProcessor()
+const { segmentSelector, parseXML, segmentXML, applyGroups, saveSegments } = useDocumentProcessor()
 const { alignSegments } = useAlignmentProcessor()
 const { referenceKey } = useScores()
 
@@ -139,6 +139,12 @@ const runAlignment = async () => {
       <p>Drag & drop TEI files here or click to upload</p>
       <button @click="openFileDialog" class="button">Upload Files</button>
     </div>
+    <form>
+      <div>
+        <label for="segment-selector">XML tags (or CSS selector) for segmentation</label>
+        <input id="segment-selector" type="text" v-model="segmentSelector" />
+      </div>
+    </form>
     <div v-if="message" class="error message">{{ message }}</div>
     <div v-if="documents.length > 0" class="file-list">
       <button @click="clearFiles" class="clear">Clear All</button>
