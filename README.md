@@ -1,17 +1,17 @@
 # Prototype Tool for Visualizing Textual Variations
 
-## Version 0.2
+## Version 0.3
 
-This implements very basic functionality for uploading and aligning TEI files.
+This implements basic functionality for uploading and aligning TEI files.
 
-Segments are currently identified by the tags 'head, p, lg, list'. They are grouped by similarity
-based on the longest common word subsequence, with a default threshold of 0.4.
+Segments are identified by the tags (CSS selector) configured on upload. They are grouped by
+similarity based on the longest common word subsequence, with a default threshold of 0.4.
 
 To skip the automatic matching, a 'group-id=<id>' attribute can be set on grouped segments.
 
-Background colors indicate the average similarity to all other segments in the group as a gradient
-from bright yellow (most similar) to dark red (least similar). Hovering over a segment highlights
-all segments in the group, a click aligns the text on the group.
+Background colors can be chosen to indicate the average similarity to all other segments in the
+group, similarity to a reference text, or position in the reference. Hovering over a segment
+highlights all segments in the group, a click aligns the text on the group.
 
 Hold CTRL or CMD and use the up and down arrows or the mouse wheel to zoom in and out of the text.
 
