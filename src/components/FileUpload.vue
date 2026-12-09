@@ -60,7 +60,7 @@ const processFiles = async (fileList) => {
         content,
       }
       const xml = parseXML(doc)
-      segmentXML(xml, doc)
+      doc.segCount = segmentXML(xml, doc)
       doc.key = await dbExec('documents', 'add', doc)
       if (!doc.key) {
         message.value = `Error uploading ${file.name}: ${doc.id} already exists.`
@@ -152,6 +152,7 @@ const runAlignment = async () => {
       <ul>
         <li v-for="file in documents" :key="file.key" class="file-item">
           <span>{{ file.name }} ({{ Math.round(file.size / 1000) }} kB)</span>
+          <small> – {{ file.segCount }} segments</small>
           <button @click="removeFile(file.key)" class="remove" aria-label="remove file">
             &times;
           </button>

@@ -34,16 +34,17 @@ export function useDocumentProcessor() {
   const segmentXML = (xml, doc) => {
     const segments = xml.querySelector('body').querySelectorAll(segmentSelector.value)
     if (!segments.length) {
-      console.warn(`Found no segments "${segmentSelector}" in`, doc)
-      return
+      console.warn(`Found no segments "${segmentSelector.value}" in`, doc)
+      return 0
     }
-    if (segments[0].hasAttribute('data-id')) return // Segments have already been parsed.
+    if (segments[0].hasAttribute('data-id')) return segments.length // Segments have already been parsed.
     for (const [index, seg] of segments.entries()) {
       let segId = `${doc.id}:${seg.tagName}:${index + 1}`
       seg.setAttribute('data-id', segId)
     }
     // Serialize back to XML string.
     doc.content = new XMLSerializer().serializeToString(xml)
+    return segments.length
   }
 
   /**
